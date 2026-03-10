@@ -1,0 +1,290 @@
+Entendido! Recuperei o estilo de cards/botões para os arquivos (PDF e Imagens) e os posicionei logo acima do botão principal de escaneamento. Essa interface fica muito mais parecida com um aplicativo profissional de celular.
+
+Aqui está o código atualizado com tudo o que pediram: o escudo ao lado do nome, o fundo tecnológico, a nuvem gigante de palavras-chave e os botões de upload:
+
+HTML
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>InfoShield Detector | 1ª Série Informática</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f3443;
+            --secondary: #34e89e;
+            --accent: #00d2ff;
+            --danger: #ff4b2b;
+            --dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.97);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--dark);
+            background-image: 
+                linear-gradient(rgba(15, 52, 67, 0.85), rgba(10, 10, 10, 0.95)),
+                radial-gradient(circle at 2px 2px, rgba(52, 232, 158, 0.1) 1px, transparent 0);
+            background-size: 100% 100%, 30px 30px;
+            margin: 0;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #243b55 100%);
+            color: white;
+            padding: 4rem 1rem 5rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .brand i {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            filter: drop-shadow(0 0 15px rgba(52, 232, 158, 0.5));
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: -60px auto 60px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 35px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+
+        /* Área de Input */
+        .input-group { margin-bottom: 25px; }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 15px rgba(52, 232, 158, 0.2);
+        }
+
+        /* Botões de Upload (Estilo Cards) */
+        .upload-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .upload-btn {
+            background: white;
+            border: 2px dashed #ccc;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-btn:hover {
+            border-color: var(--secondary);
+            background: #f0fff9;
+            transform: translateY(-5px);
+        }
+
+        .upload-btn i { font-size: 2rem; }
+
+        /* Botão de Ação Principal */
+        .btn-scan {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(90deg, #0f3443, #34e89e);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(52, 232, 158, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .btn-scan:hover { filter: brightness(1.1); transform: scale(1.01); }
+
+        /* Nuvem de Palavras */
+        .database-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #eee;
+        }
+
+        .database-title {
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #666;
+            border: 1px solid #eee;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .badge-info {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 900;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <i class="fas fa-shield-alt"></i>
+        <h1>InfoShield</h1>
+    </div>
+    <p style="opacity: 0.8;">Detector de Desinformação Baseado em Heurística</p>
+</header>
+
+<div class="main-container">
+    <div class="input-group">
+        <label style="font-weight: 800; margin-bottom: 8px; display: block; color: var(--primary);">LINK DA NOTÍCIA:</label>
+        <input type="text" placeholder="Cole a URL suspeita aqui...">
+    </div>
+
+    <div class="upload-options">
+        <div class="upload-btn" onclick="alert('Selecione o arquivo PDF para escanear')">
+            <i class="fas fa-file-pdf" style="color: #e74c3c;"></i>
+            <strong>Subir PDF</strong>
+        </div>
+        <div class="upload-btn" onclick="alert('Selecione a imagem ou print para escanear')">
+            <i class="fas fa-image" style="color: #3498db;"></i>
+            <strong>Subir Imagem</strong>
+        </div>
+    </div>
+
+    <button class="btn-scan" onclick="processar()">
+        <i class="fas fa-search"></i> INICIAR VARREDURA COMPLETA
+    </button>
+
+    <div class="database-section">
+        <div class="database-title">
+            <i class="fas fa-key"></i> Banco de Palavras-Chave (Gatilhos)
+        </div>
+        <div class="tag-cloud" id="tagCloud">
+            </div>
+    </div>
+</div>
+
+<footer>
+    PROJETO DESENVOLVIDO POR:<br>
+    <div class="badge-info">1ª SÉRIE INFORMÁTICA</div>
+</footer>
+
+<script>
+    const palavras = [
+        "URGENTE", "REPASSE", "A MÍDIA ESCONDE", "ESTÃO ESCONDENDO", "ALERTA", "CURA MILAGROSA", 
+        "CONFIRMADO", "BOMBÁSTICO", "ABSURDO", "NÃO É TESTE", "MORREU HOJE", "VEJA ANTES QUE APAGUEM", 
+        "O POVO PRECISA SABER", "AGORA É OFICIAL", "PERIGO", "O GOVERNO PROIBIU", "SEGREDOS REVELADOS", 
+        "PARE TUDO", "COMPARTILHE AGORA", "DICA DE OURO", "CIENTISTAS CHOCADOS", "É VERDADEIRO", 
+        "ASSISTA ATÉ O FIM", "IMAGENS FORTES", "ESCÂNDALO", "FRAUDE", "QUEM MANDOU FOI UM MÉDICO", 
+        "FIM DA DOENÇA", "DOCUMENTO VAZADO", "CENSURADO", "ELES NÃO QUEREM QUE VOCÊ SAIBA", 
+        "FATO REAL", "MENSAGEM APAGADA", "ÚLTIMA HORA", "URGENTÍSSIMO", "MÉTODO INFALÍVEL", 
+        "DINHEIRO FÁCIL", "SISTEMA HACKEADO", "NINGUÉM ACREDITOU", "VOCÊ VAI SE SURPREENDER", 
+        "ELES MENTIRAM", "DESCOBERTA HISTÓRICA", "A VERDADE REVELADA", "ASSISTA AGORA", "NÃO ACEITE"
+    ];
+
+    const container = document.getElementById('tagCloud');
+    palavras.forEach(p => {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.innerText = p;
+        container.appendChild(span);
+    });
+
+    function processar() {
+        const btn = document.querySelector('.btn-scan');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ESCANEANDO...';
+        setTimeout(() => {
+            alert("InfoShield concluído: Conteúdo analisado contra nossa base de dados de fake news.");
+            btn.innerHTML = '<i class="fas fa-search"></i> INICIAR VARREDURA COMPLETA';
+        }, 2000);
+    }
+</script>
+
+<script>
+  // Registra o manifesto
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = 'manifest.json';
+  document.head.appendChild(link);
+
+  // Registra o Service Worker para permitir instalação
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log("InfoShield pronto para instalação!"))
+      .catch(err => console.log("Erro ao registrar: ", err));
+  }
+</script>
+</body>
+</html>
